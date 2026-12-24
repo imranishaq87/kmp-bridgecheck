@@ -66,6 +66,10 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 
 [Full research](research/bridgecheck-2-diagnostic-intelligence.md). A general agent with only project files and logs gave a working fix in 5 of 5 failures. The gate required it to fail in at least 3. **Recommendation: stop.** The owner has not yet reviewed it.
 
+## Non-AI audience evaluation (2026-12-24)
+
+[Full evaluation](research/bridgecheck-users-without-ai.md). Value for developers without AI is **not shown**: build nothing yet. A [developer study](research/developer-study.md) is prepared and has not been run.
+
 ## Key decisions (made before the gate; the MVP is now on hold)
 
 - MVP focus: KMP teams shipping to iOS (recommendation).
