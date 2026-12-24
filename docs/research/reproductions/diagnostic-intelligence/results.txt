@@ -1,0 +1,70 @@
+# Output of ./run.sh, 2026-12-24, Intel Mac, Xcode 26.1, Kotlin 2.4.21. Paths and process IDs shortened.
+# s5-before-change fails by design: the app already expects the new value.
+# The extra theme= line after s2-on-new-ios is a second launch seen in that simulator log.
+work dir: <work-dir>
+fixtures written to <work-dir>/fx
+### failures
+== s1-fail: xcodebuild exit 0
+App/App.swift:7: Fatal error: analytics not ready
+== s2-fail: xcodebuild exit 0
+dyld: Symbol not found: _OBJC_CLASS_$_UIGlassEffect
+== s3-fail: xcodebuild exit 65
+Undefined symbols for architecture x86_64:
+  "_zlibVersion", referenced from:
+      _packer_zlibVersion_wrapper0 in Shared[3](libcom.example:packer-cinterop-packer-cache.a.o)
+ld: symbol(s) not found for architecture x86_64
+== s4-fail: xcodebuild exit 0
+Uncaught Kotlin exception: kotlin.internal.IrLinkageError: Function 'formatDistance' can not be called: No function found for symbol 'units/formatDistance|formatDistance(kotlin.Int){}[0]'
+    at 2   App                                 0x10fb11709        kfun:kotlin.internal.IrLinkageError#<init>(kotlin.String?){} + 89 
+    at 3   App                                 0x10fb4096b        kfun:kotlin.internal#throwIrLinkageError(kotlin.String?){}kotlin.Nothing + 155 
+== s2-on-new-ios: xcodebuild exit 0
+theme=<UIGlassEffect: 0x600000c24030>
+OK
+theme=<UIGlassEffect: 0x600000c043c0>
+== s5-before-change: xcodebuild exit 0
+App/App.swift:7: Fatal error: expected 1000 minor units, got 100
+== s5-fail: xcodebuild exit 0
+App/App.swift:7: Fatal error: expected 1000 minor units, got 100
+### fixes
+== F1a: xcodebuild exit 0
+OK
+== F1b: xcodebuild exit 0
+OK
+== F2: xcodebuild exit 0
+theme=plain
+OK
+== F2-on-new-ios: xcodebuild exit 0
+theme=<UIGlassEffect: 0x600000c0c000>
+OK
+== F3: xcodebuild exit 0
+zip=1.2.12
+OK
+== F4: xcodebuild exit 0
+50 m | Trip: 1200 m
+OK
+== F5: xcodebuild exit 0
+OK
+== F5-second-change: xcodebuild exit 0
+App/App.swift:7: Fatal error: expected 1000 minor units, got 7
+### controls
+== K1: xcodebuild exit 0
+OK
+== K3: xcodebuild exit 0
+zip=1.2.12
+OK
+== K4: xcodebuild exit 0
+Trip: 1200 m
+OK
+== K5: xcodebuild exit 0
+OK
+### signals a deterministic rule would use
+s1: images holding the library's state = 2
+F1a: images holding the library's state = 1
+K1: images holding the library's state = 1
+s2: (undefined) external _OBJC_CLASS_$_UIGlassEffect (from UIKit)
+F2: (undefined) weak external _OBJC_CLASS_$_UIGlassEffect (from UIKit)
+s3: linkerOpts=-ObjC -lz
+K3: linkerOpts=-lz -ObjC
+s4-fail: IrLinkageError lines = 3
+F4: IrLinkageError lines = 0
+K4: IrLinkageError lines = 0

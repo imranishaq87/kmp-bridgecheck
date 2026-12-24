@@ -4,6 +4,8 @@
 
 **Closed at validation. The owner accepted the NO-GO on 2026-12-24.** No implementation will follow. No production code exists.
 
+A later study of a wider idea, a diagnostic intelligence layer, also ended **NO-GO** on 2026-12-24.
+
 ## Completed tasks
 
 | ID | Task | Commit |
@@ -11,6 +13,7 @@
 | S0-01 | Six Stage 0 documents and this record | `6e99bc4` |
 | VAL-01 | [Validation gate](research/validation-gate.md): 18 cases compared and independently reviewed | `5e27e4a` |
 | REPRO-01 | [KMP-07 and KMP-06 reproduction](research/reproductions/kmp-06-07/README.md) on the Intel Mac | `2b9e5ff` |
+| DIAG-01 | [BridgeCheck 2.0 research](research/bridgecheck-2-diagnostic-intelligence.md): five new failures reproduced and tried against a coding agent | Gate fixed in `27a146f` |
 
 Documents: [product scope](product-scope.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 
@@ -58,6 +61,10 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 - **The VAL-01 verdict is unchanged: NO-GO, 4 of 18.** Reproduction does not show added diagnostic value.
 - Kotlin 2.4.21 only. Kotlin 2.5.0, devices and Apple Silicon remain untested.
 - Build phase of roadmap task KMP-D1 is partly answered; 2.5.0 is still open.
+
+## BridgeCheck 2.0 result (2026-12-24)
+
+[Full research](research/bridgecheck-2-diagnostic-intelligence.md). A general agent with only project files and logs gave a working fix in 5 of 5 failures. The gate required it to fail in at least 3. **Recommendation: stop.** The owner has not yet reviewed it.
 
 ## Key decisions (made before the gate; the MVP is now on hold)
 
