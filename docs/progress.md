@@ -10,7 +10,7 @@
 |---|---|---|
 | S0-01 | Six Stage 0 documents and this record | `6e99bc4` |
 | VAL-01 | [Validation gate](research/validation-gate.md): 18 cases compared and independently reviewed | `5e27e4a` |
-| REPRO-01 | [KMP-07 and KMP-06 reproduction](research/reproductions/kmp-06-07/README.md) on the Intel Mac | REPRO-01 commit |
+| REPRO-01 | [KMP-07 and KMP-06 reproduction](research/reproductions/kmp-06-07/README.md) on the Intel Mac | `2b9e5ff` |
 
 Documents: [product scope](product-scope.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 
@@ -20,7 +20,7 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 |---|---|
 | Research commit | `6e99bc4` docs: add Stage 0 product validation research |
 | Milestone tag | `v0.1.0-stage0-research` |
-| REPRO-01 commit | recorded after committing |
+| REPRO-01 commit | `2b9e5ff` docs: add KMP-07 and KMP-06 reproduction experiment |
 | Branch | `develop` |
 | VAL-01 commit | `5e27e4a` docs: record VAL-01 validation gate result (no-go) |
 | VAL-01 tag | None: the result does not justify proceeding |
