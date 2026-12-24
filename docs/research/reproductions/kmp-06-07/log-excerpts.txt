@@ -1,0 +1,34 @@
+KMP-07, 07-static-debug: xcodebuild exit 65 (first symbols and final lines)
+----------------------------------------------------------------------
+Undefined symbols for architecture x86_64:
+  "_sqlite3_bind_blob", referenced from:
+      _co_touchlab_sqliter_sqlite3_sqlite3_bind_blob_wrapper68 in Shared[4](libco.touchlab:sqliter-driver-cinterop-sqlite3-cache.a.o)
+  "_sqlite3_bind_double", referenced from:
+      _co_touchlab_sqliter_sqlite3_sqlite3_bind_double_wrapper70 in Shared[4](libco.touchlab:sqliter-driver-cinterop-sqlite3-cache.a.o)
+  "_sqlite3_bind_int64", referenced from:
+      _co_touchlab_sqliter_sqlite3_sqlite3_bind_int64_wrapper72 in Shared[4](libco.touchlab:sqliter-driver-cinterop-sqlite3-cache.a.o)
+  ... (30 _sqlite3_ symbols in total)
+ld: symbol(s) not found for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+KMP-07, 07-static-release: same 30 undefined symbols, exit 65
+KMP-07, 07-static-flag, 07-dynamic, 07-swift-import: BUILD SUCCEEDED, launch prints noteCount=0
+
+KMP-06, 06-static-debug: BUILD SUCCEEDED with 40 warnings (two shown)
+----------------------------------------------------------------------
+ld: warning: duplicate symbol '_ktypew:kotlin.Any' in:
+    $WORK/fx/kmp06/second/build/xcode-frameworks/Debug/iphonesimulator26.1/Second.framework/Second[2](Second.framework.o)
+    $WORK/fx/kmp06/first/build/xcode-frameworks/Debug/iphonesimulator26.1/First.framework/First[2](First.framework.o)
+ld: warning: duplicate symbol '_See https://youtrack.jetbrains.com/issue/KT-42254' in:
+    $WORK/fx/kmp06/second/build/xcode-frameworks/Debug/iphonesimulator26.1/Second.framework/Second[2](Second.framework.o)
+    $WORK/fx/kmp06/first/build/xcode-frameworks/Debug/iphonesimulator26.1/First.framework/First[2](First.framework.o)
+Launch:
+[tid#N] runtime assert: runtime injected twice; https://youtrack.jetbrains.com/issue/KT-42254 might be related
+
+KMP-06, 06-no-cache (DisableCacheInKotlinVersion.`2_4_21`): BUILD SUCCEEDED, no duplicate warnings
+hello from First
+hello from Second
+
+First.framework static archive, linkDebugFrameworkIosX64:
+  cache on : 22118176 bytes, 265 members (First.framework.o plus cached libraries); compiler got -Xauto-cache-*
+  cache off:  1630552 bytes, 2 members (symbol table and First.framework.o); no -Xauto-cache-* argument

@@ -8,7 +8,7 @@ Collected and checked 2026-12-24, read-only, from public sources. See [competito
 - Supporting links inside an entry were not all read in full. Where only a title or search listing was seen, the entry usually says so, but not in every case.
 - A root cause is stated only with its source (maintainer, docs, reporter or inference). "Unknown" means unknown.
 - Comment and vote counts show attention, not prevalence. One report is not a widespread problem.
-- Except for the experiments in the last section, **nothing was built or reproduced**. Reproducibility ratings are assessments.
+- Apart from the experiments in the last section and the [KMP-07 and KMP-06 reproduction](reproductions/kmp-06-07/README.md), **nothing was built or reproduced**. Reproducibility ratings are assessments.
 - Android evidence is skewed towards React Native, Flutter, Expo and Capacitor users. Frequency for native Android and KMP teams is unproven.
 - Version matrices change often. Re-check them before encoding any rule.
 
@@ -524,11 +524,11 @@ Collected and checked 2026-12-24, read-only, from public sources. See [competito
 - **Affected:** None stated; Koin report used koin 3.5.6.
 - **Symptom:** "duplicate symbol '_ktypew:kotlin.Any'" or "runtime assert: runtime injected twice"
 - **Root cause:** Issue description: static debug frameworks with compiler caches are not isolated.
-- **Workaround:** One umbrella framework, or `kotlin.native.cacheKind=none` (slower builds). The property was removed in Kotlin 2.3.20 in favour of a DSL (KGP v2.5.0 source).
+- **Workaround:** One umbrella framework, or `kotlin.native.cacheKind=none` (slower builds). The property was removed in Kotlin 2.3.20 in favour of a DSL (KGP v2.5.0 source), which worked on 2.4.21 ([reproduction](reproductions/kmp-06-07/README.md)).
 - **Deeper limitation:** Each framework carries its own copy of its dependencies, so shared types differ. KT-42250 (https://youtrack.jetbrains.com/issue/KT-42250, Open, 107 votes); KT-85401 is a 2026 duplicate.
 - **Already solved?** No KGP diagnostic found by name in v2.5.0. The runtime message links to the issue but does not say which frameworks. The Swift export docs also warn against linking both export styles to one Xcode target.
 - **Evidence:** Strong (open issue plus independent downstream reports).
-- **Reproducibility:** High. Two modules, both `isStatic = true`, one app; macOS and Xcode.
+- **Reproducibility:** Reproduced at launch on 2026-12-24 ([details](reproductions/kmp-06-07/README.md)); the link was only a warning.
 - **Static:** Yes. Count modules declaring `binaries.framework` or `cocoapods`, then check which are referenced by pbxproj, Podfile or run scripts.
 - **BridgeCheck value:** High.
 
@@ -543,7 +543,7 @@ Collected and checked 2026-12-24, read-only, from public sources. See [competito
 - **Workaround:** `-lsqlite3` in Xcode Other Linker Flags, or in the linking module.
 - **Already solved?** Documented, but no tool found that checks it.
 - **Evidence:** Strong (recurring 2019 to 2024, collaborator, docs). The collaborator repeated the static requirement on 2025-08-20 (https://github.com/sqldelight/sqldelight/pull/5828).
-- **Reproducibility:** High. SQLDelight native driver, `isStatic = true`, no flag.
+- **Reproducibility:** Reproduced on 2026-12-24 with Kotlin 2.4.21 ([details](reproductions/kmp-06-07/README.md)).
 - **Static:** Yes. SQLDelight native driver dependency, `isStatic = true`, `OTHER_LDFLAGS` without sqlite3, no sqlite3 pod.
 - **BridgeCheck value:** High. Needs several files read together, which no single tool does.
 - **Do not conflate:** missing `_sqlite3_load_extension` on macOS is another problem (#5305, open, 2024-06-15; #5965). `-lsqlite3` does not fix it.

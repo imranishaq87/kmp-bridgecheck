@@ -81,9 +81,9 @@ Confidence is separate from status:
 | Fixture | FX-02 |
 | Release | MVP |
 | Evidence | KMP-07. Also [KT-74836](https://youtrack.jetbrains.com/issue/KT-74836) (open): linker options set in Gradle are not embedded in static output |
-| Why existing tools do not cover it | SQLDelight documents it, but no check was found. KGP v2.5.0 has no diagnostic mentioning SQLite or `linkerOpts`. The linker names the symbol, not the Gradle setting behind it |
+| Why existing tools do not cover it | SQLDelight documents it, but no check was found. KGP v2.5.0 has no diagnostic mentioning SQLite or `linkerOpts`. The linker names the symbols, the framework and the SQLiter library, not the Gradle setting behind the failure |
 
-The static case is reported in comments on #5368 from September 2024, not in the issue as opened. A SQLDelight collaborator confirmed the requirement in [August 2025](https://github.com/sqldelight/sqldelight/pull/5828). The mechanism still appears present: KT-74836 is open, and SQLiter's `.def` file on its main branch has no iOS linker option. **It has not been reproduced on a current Kotlin version.** FX-02 must do that before this rule ships.
+The static case is reported in comments on #5368 from September 2024, not in the issue as opened. It was [reproduced](research/reproductions/kmp-06-07/README.md) on 2026-12-24 with Kotlin 2.4.21 and SQLDelight 2.4.1 on an Intel simulator; **Kotlin 2.5.0, devices and Apple silicon are untested.** `import SQLite3` in Swift also links SQLite, so it must lower the result.
 
 ### BC-KMP-002: Several Kotlin frameworks in one app target
 
@@ -95,11 +95,11 @@ The static case is reported in comments on #5368 from September 2024, not in the
 | Required evidence | Two module declarations and the two references from one target |
 | Confidence | High when both references are explicit. Medium when a framework name is a default |
 | False positives | Frameworks used by different targets; a module that declares a framework nobody consumes; two dynamic frameworks used on purpose. For dynamic frameworks, report only the shared-type limitation |
-| Remediation | Build one umbrella framework that exports the modules. `kotlin.native.cacheKind=none` is the workaround in KT-42254, at the cost of slower builds. The property was removed in Kotlin 2.3.20 in favour of a DSL (KGP v2.5.0 source); the DSL is untested here |
+| Remediation | Build one umbrella framework that exports the modules. KT-42254's `kotlin.native.cacheKind=none` was removed in Kotlin 2.3.20; the replacement `disableNativeCache` DSL, with the constant matching the compiler version exactly, [worked on 2.4.21](research/reproductions/kmp-06-07/README.md#disabling-the-cache) at the cost of build time |
 | Fixture | FX-03 |
 | Release | MVP |
 | Evidence | KMP-06 |
-| Why existing tools do not cover it | No KGP diagnostic was found. The runtime message links to the issue but does not name the frameworks; the link error does name them |
+| Why existing tools do not cover it | No KGP diagnostic was found. The runtime message links to the issue but does not name the frameworks; the link error or warning does name them. On Xcode 26.1 the build succeeded with warnings and the app failed at launch |
 
 ### BC-KMP-003: Toolchain outside the documented range
 

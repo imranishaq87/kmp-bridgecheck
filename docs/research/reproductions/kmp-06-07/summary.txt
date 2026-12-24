@@ -1,0 +1,25 @@
+fixtures written to $WORK/fx
+== 07-static-debug: xcodebuild exit 65, undefined sqlite symbols 30, duplicate symbol warnings 0
+== 07-static-release: xcodebuild exit 65, undefined sqlite symbols 30, duplicate symbol warnings 0
+== 07-static-flag: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: noteCount=0
+   launch: noteCount=0
+== 07-dynamic: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: noteCount=0
+== 07-swift-import: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: noteCount=0
+== 06-static-debug: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 40
+   launch: [tid#N] runtime assert: runtime injected twice; https://youtrack.jetbrains.com/issue/KT-42254 might be related
+== 06-static-release: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: hello from First
+   launch: hello from Second
+== 06-dynamic-debug: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: hello from First
+   launch: hello from Second
+== 06-no-cache: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: hello from First
+   launch: hello from Second
+== 06-umbrella: xcodebuild exit 0, undefined sqlite symbols 0, duplicate symbol warnings 0
+   launch: hello from First
+   launch: hello from Second
+logs: $WORK/logs

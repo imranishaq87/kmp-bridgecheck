@@ -148,13 +148,13 @@ These tags are annotated and go on `develop`. They look like SemVer pre-releases
 
 ## 6. Fixture scenarios
 
-Only the experiments in the evidence catalog (EXP-1 to EXP-5) and the Xcode command test in the architecture (ARCH-EXP-1) have been run. **No Gradle, Kotlin or Android build has been run.**
+Only the experiments in the evidence catalog (EXP-1 to EXP-5) and the Xcode command test in the architecture (ARCH-EXP-1) have been run, plus the [FX-02 and FX-03 reproduction](research/reproductions/kmp-06-07/README.md) on an Intel Mac with Kotlin 2.4.21. **No Android build and no Kotlin 2.5.0 build has been run.**
 
 | ID | Scenario | How to build it | Expected native symptom | Executed? |
 |---|---|---|---|---|
 | FX-01 | Gradle 8.14.3 on JDK 25 | Empty project with a wrapper. No Android SDK | `Unsupported class file major version 69` | No |
-| FX-02 | SQLDelight in a static framework | One KMP module with the native driver and `isStatic = true`; an app without `-lsqlite3` | Undefined `_sqlite3_*` symbols | No |
-| FX-03 | Two static Kotlin frameworks | Two KMP modules, both `isStatic = true`, linked in one app; debug build | Duplicate symbol, or `runtime injected twice` | No |
+| FX-02 | SQLDelight in a static framework | One KMP module with the native driver and `isStatic = true`; an app without `-lsqlite3` | Undefined `_sqlite3_*` symbols | **Yes**, Intel, 2.4.21 |
+| FX-03 | Two static Kotlin frameworks | Two KMP modules, both `isStatic = true`, linked in one app; debug build | Duplicate symbol, or `runtime injected twice` | **Yes**, Intel, 2.4.21: warnings, then the runtime form |
 | FX-04 | Wrong XCFramework slice | Compile a C file for device and simulator with `clang`, build an XCFramework, then put the device library in the simulator slice | `building for 'iOS-simulator', but linking in object file ... built for 'iOS'` | **Yes**, EXP-1 |
 | FX-05 | App with a missing framework | Link a small binary to `@rpath/Foo.framework/Foo`, put it in an `.app` folder and leave out the framework | `Library not loaded` | Partly: EXP-4 read the load commands. No `.app` was made |
 | FX-06 | Static archive embedded | Put a static `Foo.framework` in `App.app/Frameworks` | Upload error; cannot be tested locally | Partly: EXP-4 separated static from dynamic |

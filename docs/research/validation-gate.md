@@ -8,6 +8,8 @@ Checked 2026-12-24. Rule applied: [roadmap, section 3](../implementation-roadmap
 
 Under the roadmap rule, work stops here and the CLI foundation does not start, unless the owner overturns the decision. Section 6 shows how far the result depends on judgement: a more literal reading of the rule would pass it. An independent review (section 9) kept every verdict.
 
+**Update:** KMP-07 and KMP-06 were later reproduced on an Intel Mac ([section 11](#11-reproduction-experiment)). Sections 1 to 10 are kept as recorded at the time of the gate, so their statements that nothing was built, and some details about these two cases, are superseded there. **The verdict and scores are unchanged.**
+
 ## 2. Method
 
 A case is a **win** only if all three are true:
@@ -480,3 +482,34 @@ Done 2026-12-24 by a reviewer who did not write sections 1 to 8. The aim was to 
 - IDE assistants were not compared; their answers are not repeatable.
 - **No KMP developer outside the project has reviewed the scores.** The roadmap asks for one if available.
 - Swift, Kotlin, SQLDelight and KMS were read at the versions named above. Later releases may differ.
+
+## 11. Reproduction experiment
+
+Done 2026-12-24, after the gate. Intel Mac only: Kotlin 2.4.21, Gradle 8.14.9, JDK 17, SQLDelight 2.4.1, Xcode 26.1, iOS 18.3 simulator, `iosX64`. Commands, fixtures and output are in [reproductions/kmp-06-07](reproductions/kmp-06-07/README.md). **Nothing here validates Apple silicon, a device or Kotlin 2.5.0.**
+
+### KMP-07: confirmed reproduction
+
+- **Observed:** the app link fails in Debug and Release with 30 undefined `_sqlite3_*` symbols. `-lsqlite3`, a dynamic framework, or `import SQLite3` in Swift each make it build and run.
+- **Scope:** this is the static case from the issue's comments, not the Gradle link that opened the issue.
+- **What Gradle and Xcode report:** "Undefined symbols for architecture x86_64", then lines such as `_co_touchlab_sqliter_..._wrapper68 in Shared[4](libco.touchlab:sqliter-driver-cinterop-sqlite3-cache.a.o)`. No warning about SQLite, `linkSqlite` or static linking, and no setting or fix.
+- **What BridgeCheck would add:** that `isStatic` is why `linkSqlite` has no effect, the file and line, and the `-lsqlite3` action.
+- **Correction:** the gate said the linker gives only symbols. It also names the `Shared` framework and the SQLiter SQLite library, so a developer learns which library needs SQLite. The added value is the cause and the setting.
+- **False positive, now shown:** with `import SQLite3` and no flag, the app works. A rule that only reads linker settings would warn wrongly. The catalog already requires `NOT_DETERMINABLE` for this.
+
+### KMP-06: partial reproduction
+
+- **Observed:** with two static frameworks in Debug, the build **succeeds** with 40 duplicate-symbol warnings, and the app fails at launch with `runtime injected twice`. The link **error** reported in KT-42254 did not occur.
+- **What Xcode and the runtime report:** each warning names both `First.framework` and `Second.framework` with their module folders. One duplicated symbol is literally `_See https://youtrack.jetbrains.com/issue/KT-42254`. The runtime message gives the same link.
+- **What BridgeCheck would add:** script and project line numbers, a notice before the build, and the combined-framework advice. Its one real advantage is that warnings inside a successful build are easy to miss.
+- **Corrections:** the gate's proposed text says Debug builds "can fail"; here the build passed and the launch failed. The names of the frameworks are in the build log even for the runtime form.
+- **Remedies tested:** a static Release build, dynamic frameworks, one combined framework, and disabling the cache for Kotlin 2.4.21 all run. The shared-type limitation was not tested.
+
+### What this changes
+
+| Question | Answer |
+|---|---|
+| Do both failures occur on this toolchain? | KMP-07 yes. KMP-06 yes at launch, not as a link error |
+| Does reproduction show added diagnostic value? | No. It tests the failures; BridgeCheck does not exist |
+| KMP-07 grade | Left **projected**: the grade requires current versions, and Kotlin 2.5.0 is untested. Counting 2.4.21 as current would give 2 confirmed wins of 18 |
+| KMP-06 verdict | Stays **NO WIN**, and the build log strengthens the refusal |
+| Score and verdict | **4 of 18, NO-GO, unchanged** |

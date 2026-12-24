@@ -10,6 +10,7 @@
 |---|---|---|
 | S0-01 | Six Stage 0 documents and this record | `6e99bc4` |
 | VAL-01 | [Validation gate](research/validation-gate.md): 18 cases compared and independently reviewed | `5e27e4a` |
+| REPRO-01 | [KMP-07 and KMP-06 reproduction](research/reproductions/kmp-06-07/README.md) on the Intel Mac | REPRO-01 commit |
 
 Documents: [product scope](product-scope.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 
@@ -19,11 +20,12 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 |---|---|
 | Research commit | `6e99bc4` docs: add Stage 0 product validation research |
 | Milestone tag | `v0.1.0-stage0-research` |
+| REPRO-01 commit | recorded after committing |
 | Branch | `develop` |
 | VAL-01 commit | `5e27e4a` docs: record VAL-01 validation gate result (no-go) |
 | VAL-01 tag | None: the result does not justify proceeding |
 
-## Validation results (2026-12-24)
+## Stage 0 validation results (2026-12-24)
 
 | Check | Result |
 |---|---|
@@ -45,6 +47,17 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 - Nothing was built or reproduced for the gate, and nothing was checked on Apple Silicon.
 - No KMP developer outside the project reviewed the scores.
 - Cited URLs, local links and IDs were checked after the edits.
+
+## REPRO-01 result (2026-12-24, Intel Mac)
+
+| Case | Reproduction | Note |
+|---|---|---|
+| KMP-07 | Confirmed | Fails in Debug and Release; `-lsqlite3`, dynamic framework or `import SQLite3` fix it |
+| KMP-06 | Partial | Build succeeds with warnings, app fails at launch; the reported link error did not occur |
+
+- **The VAL-01 verdict is unchanged: NO-GO, 4 of 18.** Reproduction does not show added diagnostic value.
+- Kotlin 2.4.21 only. Kotlin 2.5.0, devices and Apple Silicon remain untested.
+- Build phase of roadmap task KMP-D1 is partly answered; 2.5.0 is still open.
 
 ## Key decisions (made before the gate; the MVP is now on hold)
 
@@ -74,5 +87,5 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 **Owner decision.** No task is open. Options:
 
 1. **Stop, and offer the findings upstream** (the roadmap's action for a no-go). Candidates are in [section 7 of the gate](research/validation-gate.md#7-decision-and-consequences).
-2. **Reproduce before deciding:** build FX-02 and FX-03 (KMP-07, KMP-06). This overrides the stop and needs downloads. It can confirm or withdraw KMP-07; it cannot by itself turn KMP-06 into a win.
+2. **Test on Apple Silicon with Kotlin 2.5.0** (M1 Max), using the same fixtures with version and target changes. It could confirm KMP-07 on current versions; it cannot turn KMP-06 into a win or change the score.
 3. **Redefine the product** around the cases that showed value (build-log and built-app diagnosis), with a new gate and cases fixed in advance.
