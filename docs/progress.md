@@ -8,7 +8,7 @@
 
 | ID | Task | Commit |
 |---|---|---|
-| S0-01 | Six Stage 0 documents and this record | see history below |
+| S0-01 | Six Stage 0 documents and this record | `6e99bc4` |
 
 Documents: [product scope](product-scope.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 
@@ -16,7 +16,7 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 
 | Item | Value |
 |---|---|
-| Research commit | recorded after committing |
+| Research commit | `6e99bc4` docs: add Stage 0 product validation research |
 | Milestone tag | `v0.1.0-stage0-research` |
 | Branch | `develop` |
 
