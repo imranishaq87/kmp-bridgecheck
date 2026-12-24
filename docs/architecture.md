@@ -200,7 +200,7 @@ One JSON file per official source, in `core` resources:
 - If the data is more than 90 days old, the report says so. The limit is a judgement, not a measured value.
 - Data changes only through a reviewed commit and a new release. The tool never downloads it.
 - Sources that disagree stay in separate files. The report shows both.
-- **Unresolved:** whether a patch release such as Xcode 26.1 counts as above "26.0". Check how KGP compares them before writing the rule.
+- KGP compares only major and minor Xcode numbers: 26.0.1 equals 26.0, and 26.1 is above it (checked in [VAL-01](research/validation-gate.md#8-corrections-to-earlier-documents)).
 
 ## 10. JSON report
 
@@ -301,6 +301,5 @@ Every rule needs at least four fixtures: a positive case, a negative case, a nea
 |---|---|
 | How often literal parsing reaches an answer in real KMP projects | VAL-02 |
 | Library choices, and the Kotlin and Gradle versions for BridgeCheck itself | FND-01 |
-| How KGP compares Xcode patch versions | KMP-D4 |
 | Whether users want a native binary instead of a JVM distribution | Feedback after 0.1.0 |
 | Project licence and final name. The name is shared by several small projects | Owner |

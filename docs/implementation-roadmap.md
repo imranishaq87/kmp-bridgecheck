@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: Stage 0 recommendation, 2026-12-24.
+Status: **on hold.** The validation gate (VAL-01) returned **NO-GO** on 2026-12-24: 4 wins of 18 (6 needed), 1 of them confirmed. See [the validation gate](research/validation-gate.md). The plan below is kept for reference and does not start unless the owner overturns the result.
 
 Related: [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md).
 
@@ -22,14 +22,14 @@ Five of the eight MVP rules still help teams without KMP: BC-IOS-001 to BC-IOS-0
 |---|---|---|---|
 | 1 | BC-KMP-001 SQLite linker flag | Reported from 2019 to 2024, documented, spans Gradle and Xcode, no check found | Not reproduced on current Kotlin |
 | 2 | BC-IOS-002 missing embedded library | The build passes and the app crashes; no check found | Needs a built app |
-| 3 | BC-KMP-002 several Kotlin frameworks | Open since 2020; the message does not name the frameworks | Convention plugins may hide them |
+| 3 | BC-KMP-002 several Kotlin frameworks | Open since 2020; the runtime message does not name the frameworks (the link error does) | Convention plugins may hide them |
 | 4 | BC-IOS-004 misleading Swift error | The message still misleads in Swift 6.2.1; experiment done | Sometimes no real cause is in the log |
 | 5 | BC-IOS-001 XCFramework slices | Still reported in 2026; experiment done | Xcode reports it at build time |
 | 6 | BC-AND-001 JDK and Gradle | Gradle plugins cannot run at this point | IDEs may use another JDK |
 | 7 | BC-KMP-003 toolchain range | Its data is needed by other rules | High overlap; data ages |
 | 8 | BC-IOS-003 static archive embedded | Almost free with BC-IOS-002 | Evidence is mostly from Xcode 12 |
 
-Conditional: BC-AND-002 (AGP 9) enters only if it wins in the gate.
+BC-AND-002 (AGP 9) did not win in the gate, so it does not enter the MVP.
 
 The MVP also includes text and JSON output, `--fail-on` for CI, and a redacted report. It does not include automatic fixes, running builds, an IDE plugin, network access or AI features.
 
@@ -70,6 +70,8 @@ Run after the KMP diagnostics milestone, on at least five public KMP projects. F
 - Any wrong `FAILURE` or `UNSUPPORTED` result blocks the release.
 
 Downloading these projects needs the owner's approval.
+
+**Result (2026-12-24): NO-GO.** [Full comparison and independent review](research/validation-gate.md). KMP-07 is a projected win and KMP-06 is not a win. A looser reading of this rule would pass it; the gate document shows each reading, and the strict one applies.
 
 ## 4. Milestones
 
@@ -117,7 +119,7 @@ These tags are annotated and go on `develop`. They look like SemVer pre-releases
 | KMP-D1 | Build FX-02 and FX-03 for real | Both native errors are recorded with exact versions, or the rule is withdrawn |
 | KMP-D2 | BC-KMP-001 | Four fixture types pass; the `import SQLite3` case is not a warning |
 | KMP-D3 | BC-KMP-002 | Frameworks used by different targets do not trigger it |
-| KMP-D4 | BC-KMP-003 | Above maximum is `WARNING`; the Xcode patch-version question is answered |
+| KMP-D4 | BC-KMP-003 | Above maximum is `WARNING`; Xcode versions compare by major and minor, as in KGP |
 | VAL-02 | Parser and false-positive check | Results are recorded and the criteria in section 3 are met |
 
 ### iOS diagnostics
@@ -163,11 +165,16 @@ Only the experiments in the evidence catalog (EXP-1 to EXP-5) and the Xcode comm
 
 FX-01 to FX-08 cover all eight MVP rules.
 
-**Development machine.** The current one is an Intel Mac with Xcode 26.1 and JDK 23. Gradle and `kotlinc` are not installed, but the wrapper will provide Gradle. An Android SDK with platforms 34 to 37.1 is present.
+**Validation environments.** There are two, and results from one do not count for the other.
 
-- Kotlin 2.5.0 does not support Intel Mac hosts for Kotlin/Native (KMP-03). FX-02, FX-03 and FX-10 can use Kotlin 2.4.21 at most here. That it works on this machine is expected, not tested.
-- Results on Kotlin 2.5.0 need an Apple silicon Mac, probably in CI.
-- FX-01 needs JDK 25, which is not the default JDK here.
+| Environment | Machine | Known state | Use for |
+|---|---|---|---|
+| Intel macOS | Office Mac (i9) | Xcode 26.1, JDK 23; no system Gradle or `kotlinc`; Android SDK platforms 34 to 37.1. All experiments so far ran here | Text rules, Apple artifact fixtures, KMP builds on Kotlin 2.4.21 or earlier (expected, not tested) |
+| Apple Silicon macOS | Personal MacBook (M1 Max) | Not yet inspected; installed tools unknown. Nothing has been run on it | KMP builds on Kotlin 2.5.0, arm64 simulator behaviour |
+
+- Kotlin 2.5.0 does not support Intel Mac hosts for Kotlin/Native (KMP-03), so FX-02, FX-03 and FX-10 on 2.5.0 need the M1 Max or an Apple silicon CI runner.
+- A check that passes on one environment is recorded with that environment's name.
+- FX-01 needs JDK 25, which is not the default JDK on the Intel Mac.
 
 ## 7. Testing and CI
 
@@ -212,8 +219,7 @@ External dependencies: Apple's command-line tools, official compatibility pages,
 
 | Decision | Who or what resolves it |
 |---|---|
-| Whether BridgeCheck beats native messages often enough | VAL-01 |
-| Whether BC-AND-002 joins the MVP | VAL-01 |
+| Accept the NO-GO, or overturn it | Owner |
 | Whether KMP-07 and KMP-06 still fail on Kotlin 2.4.21 and 2.5.0 | KMP-D1 |
 | Whether IOS-06 still occurs with Xcode 26 | IOS-D1, or a real project |
 | KMP-first focus and milestone order | Owner |
@@ -221,4 +227,4 @@ External dependencies: Apple's command-line tools, official compatibility pages,
 
 ## 11. Next task
 
-**VAL-01: write `docs/research/validation-gate.md`.** Compare the native message with BridgeCheck's proposed output for the 18 cases, score them with the rule in section 3, and record "go" or "no-go". It needs no code, no build tools and no downloads.
+**Owner decision on the NO-GO.** VAL-01 is complete. Options are listed in [progress](progress.md#next-task). No implementation task is open.

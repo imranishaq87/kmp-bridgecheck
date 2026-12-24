@@ -2,13 +2,14 @@
 
 ## Current stage
 
-**Stage 0 (evidence-based validation): complete.** No production code exists.
+**Validation gate (VAL-01): complete, result NO-GO.** Implementation has not started and should not start unless the owner overturns the result. No production code exists.
 
 ## Completed tasks
 
 | ID | Task | Commit |
 |---|---|---|
 | S0-01 | Six Stage 0 documents and this record | `6e99bc4` |
+| VAL-01 | [Validation gate](research/validation-gate.md): 18 cases compared and independently reviewed | VAL-01 commit |
 
 Documents: [product scope](product-scope.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 
@@ -19,6 +20,8 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 | Research commit | `6e99bc4` docs: add Stage 0 product validation research |
 | Milestone tag | `v0.1.0-stage0-research` |
 | Branch | `develop` |
+| VAL-01 commit | recorded after committing |
+| VAL-01 tag | None: the result does not justify proceeding |
 
 ## Validation results (2026-12-24)
 
@@ -29,29 +32,47 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 | Local links, anchors, evidence, diagnostic and fixture IDs | No broken references; 43 evidence entries, all answered in the diagnostics catalog |
 | Reproduction | Only the experiments in the evidence catalog and architecture. **No Gradle, Kotlin or Android build was run** |
 
-## Key decisions
+## VAL-01 result (2026-12-24)
+
+| Test | Needed | Result |
+|---|---|---|
+| Wins | 6 of 18 | 4: AND-01, IOS-04, IOS-06, KMP-07 |
+| Confirmed wins | - | 1: IOS-04 |
+| Key case KMP-07 | Win | Win on paper only |
+| Key case KMP-06 | Win | No win |
+
+- The verdict depends on the reading of "win". Looser readings pass the count; see [the score section](research/validation-gate.md#6-score).
+- Nothing was built or reproduced for the gate, and nothing was checked on Apple Silicon.
+- No KMP developer outside the project reviewed the scores.
+- Cited URLs, local links and IDs were checked after the edits.
+
+## Key decisions (made before the gate; the MVP is now on hold)
 
 - MVP focus: KMP teams shipping to iOS (recommendation).
-- MVP rules: BC-KMP-001, BC-IOS-002, BC-KMP-002, BC-IOS-004, BC-IOS-001, BC-AND-001, BC-KMP-003, BC-IOS-003. BC-AND-002 only if it passes the gate.
+- MVP rules: BC-KMP-001, BC-IOS-002, BC-KMP-002, BC-IOS-004, BC-IOS-001, BC-AND-001, BC-KMP-003, BC-IOS-003. BC-AND-002 did not pass the gate.
 - Default run never executes Gradle or project-level `xcodebuild`.
 - Milestone order: foundation, KMP, iOS, Android, MVP.
 
 ## Outstanding decisions
 
-| Decision | Resolved by |
+| Decision | Who |
 |---|---|
-| Accept the KMP-first focus and milestone order | Owner |
-| Whether BridgeCheck beats native messages often enough to build | VAL-01 |
-| Whether KMP-06 and KMP-07 still fail on current Kotlin | KMP-D1 |
-| Licence and product name | Owner, before 0.1.0 |
-| Creating `main`: the repository was empty, so only `develop` was pushed and it is the only branch. Making a `main` branch needs approval | Owner |
+| Accept the NO-GO, or overturn it | Owner |
+| Confirm the strict reading of "win" | Owner |
+| Whether to offer the findings upstream; nothing has been posted | Owner |
+| Creating `main`: only `develop` exists | Owner |
+| Licence and product name, only if the project continues | Owner |
 
 ## Environment notes
 
-- Intel Mac, Xcode 26.1, JDK 23; no system Gradle or `kotlinc`; Android SDK platforms 34 to 37.1.
-- Kotlin 2.5.0 does not build Kotlin/Native on Intel Mac hosts. Local KMP fixtures need Kotlin 2.4.21 or earlier; 2.5.0 needs Apple silicon.
+- Two separate validation environments: an Intel office Mac (Xcode 26.1, JDK 23; no system Gradle or `kotlinc`; Android SDK platforms 34 to 37.1) and a personal Apple Silicon MacBook (M1 Max; not yet inspected).
+- All experiments so far ran on the Intel Mac. Kotlin 2.5.0 does not build Kotlin/Native on Intel hosts, so 2.5.0 fixtures need the M1 Max or CI.
 - Git identity is set in this repository's local configuration. The global identity is different, so check it in any new clone.
 
 ## Next task
 
-**VAL-01:** write `docs/research/validation-gate.md`, comparing native error messages with BridgeCheck's proposed output for the 18 cases in the [roadmap](implementation-roadmap.md#3-validation-gate), and record go or no-go. No code, build tools or downloads are needed.
+**Owner decision.** No task is open. Options:
+
+1. **Stop, and offer the findings upstream** (the roadmap's action for a no-go). Candidates are in [section 7 of the gate](research/validation-gate.md#7-decision-and-consequences).
+2. **Reproduce before deciding:** build FX-02 and FX-03 (KMP-07, KMP-06). This overrides the stop and needs downloads. It can confirm or withdraw KMP-07; it cannot by itself turn KMP-06 into a win.
+3. **Redefine the product** around the cases that showed value (build-log and built-app diagnosis), with a new gate and cases fixed in advance.

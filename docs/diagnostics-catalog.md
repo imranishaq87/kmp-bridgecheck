@@ -1,6 +1,6 @@
 # Diagnostics catalog
 
-Status: Stage 0 decision, 2026-12-24. No diagnostic is implemented yet.
+Status: 2026-12-24. No diagnostic is implemented. The [validation gate](research/validation-gate.md) returned **NO-GO**, so the release column below shows the plan that was tested, not committed work.
 
 IDs such as KMP-07 refer to [the evidence catalog](research/evidence-catalog.md). IDs such as FX-02 refer to the fixtures in [the roadmap](implementation-roadmap.md#6-fixture-scenarios). Tool overlap is detailed in [the competitor analysis](research/competitor-analysis.md).
 
@@ -54,7 +54,7 @@ Confidence is separate from status:
 | BC-IOS-003 | Static archive inside `Frameworks/` | MVP | `FAILURE` | IOS-09 |
 | BC-IOS-004 | Real cause behind "SDK is not supported by the compiler" | MVP | `FAILURE` | IOS-04, IOS-05 |
 | BC-AND-001 | Gradle cannot run on the selected JDK | MVP | `UNSUPPORTED` | AND-01 |
-| BC-AND-002 | AGP 9 built-in Kotlin conflicts | Conditional on the gate | `WARNING` | AND-08, AND-09 |
+| BC-AND-002 | AGP 9 built-in Kotlin conflicts | Not in MVP (gate) | `WARNING` | AND-08, AND-09 |
 | BC-KMP-004 | Linker options dropped from a `.def` file | Later | `WARNING` | KMP-08 |
 | BC-KMP-005 | Kotlin/Native host or target removed | Later | `UNSUPPORTED` | KMP-03 |
 | BC-AND-003 | Kotlin metadata mismatch explained | Later | `FAILURE` | AND-06, AND-07 |
@@ -83,7 +83,7 @@ Confidence is separate from status:
 | Evidence | KMP-07. Also [KT-74836](https://youtrack.jetbrains.com/issue/KT-74836) (open): linker options set in Gradle are not embedded in static output |
 | Why existing tools do not cover it | SQLDelight documents it, but no check was found. KGP v2.5.0 has no diagnostic mentioning SQLite or `linkerOpts`. The linker names the symbol, not the Gradle setting behind it |
 
-The newest report is from July 2024. The mechanism still appears present: KT-74836 is open, and SQLiter's `.def` file on its main branch has no iOS linker option. **It has not been reproduced on a current Kotlin version.** FX-02 must do that before this rule ships.
+The static case is reported in comments on #5368 from September 2024, not in the issue as opened. A SQLDelight collaborator confirmed the requirement in [August 2025](https://github.com/sqldelight/sqldelight/pull/5828). The mechanism still appears present: KT-74836 is open, and SQLiter's `.def` file on its main branch has no iOS linker option. **It has not been reproduced on a current Kotlin version.** FX-02 must do that before this rule ships.
 
 ### BC-KMP-002: Several Kotlin frameworks in one app target
 
@@ -95,11 +95,11 @@ The newest report is from July 2024. The mechanism still appears present: KT-748
 | Required evidence | Two module declarations and the two references from one target |
 | Confidence | High when both references are explicit. Medium when a framework name is a default |
 | False positives | Frameworks used by different targets; a module that declares a framework nobody consumes; two dynamic frameworks used on purpose. For dynamic frameworks, report only the shared-type limitation |
-| Remediation | Build one umbrella framework that exports the modules. `kotlin.native.cacheKind=none` is the workaround in KT-42254, at the cost of slower builds. Its behaviour on 2.5.0 is unverified |
+| Remediation | Build one umbrella framework that exports the modules. `kotlin.native.cacheKind=none` is the workaround in KT-42254, at the cost of slower builds. The property was removed in Kotlin 2.3.20 in favour of a DSL (KGP v2.5.0 source); the DSL is untested here |
 | Fixture | FX-03 |
 | Release | MVP |
 | Evidence | KMP-06 |
-| Why existing tools do not cover it | No KGP diagnostic was found. The runtime message links to the issue but does not name the frameworks |
+| Why existing tools do not cover it | No KGP diagnostic was found. The runtime message links to the issue but does not name the frameworks; the link error does name them |
 
 ### BC-KMP-003: Toolchain outside the documented range
 
@@ -133,7 +133,7 @@ This rule has the highest overlap in the MVP. It stays because other rules need 
 | Statuses | `FAILURE` only when plist and binary disagree. Otherwise `WARNING` |
 | Fixture | FX-04 |
 | Release | MVP |
-| Evidence | IOS-01, IOS-02, IOS-03, EXP-1 |
+| Evidence | IOS-01 (failure class only: its binary was a plain `.framework`, which this detection does not read), IOS-02, IOS-03, EXP-1 |
 | Why existing tools do not cover it | Xcode reports it during the build, one dependency at a time. `lipo` cannot tell device arm64 from simulator arm64 (EXP-1) |
 
 ### BC-IOS-002: Embedded library missing from a built app
@@ -146,7 +146,7 @@ This rule has the highest overlap in the MVP. It stays because other rules need 
 | Required evidence | The binary, its load command, the run paths tried and the missing path |
 | Confidence | High |
 | False positives | Weak libraries, system and Swift runtime libraries, and extensions that use the host app's frameworks. All must be handled before release |
-| Remediation | Embed the named framework in the app target. If it comes from a package with only a binary target, add the package product directly to the app target |
+| Remediation | Embed the named framework in the app target. If it comes from a package used by another framework, add that package to the app target too. Xcode may not offer a package with only a binary target for embedding (IOS-06) |
 | Fixture | FX-05 |
 | Release | MVP |
 | Evidence | IOS-06, IOS-07, IOS-08, EXP-4 |
@@ -219,7 +219,7 @@ There is deliberately no static "different Swift version" rule. EXP-2 showed tha
 | Evidence | AND-08, AND-09 |
 | Why existing tools do not cover it | **They largely do.** KGP v2.5.0 has clear messages with fixes for the main cases. The Upgrade Assistant and two official agent skills also cover it. What is left is a whole-repository list before upgrading, and projects on an older KGP |
 
-It enters the MVP only if it wins in the validation gate. Until then the Android milestone contains BC-AND-001 only.
+It did not win in the [validation gate](research/validation-gate.md): current KGP already names the plugin, file, cause and fix. It does not enter the MVP.
 
 ## 6. Later diagnostics
 

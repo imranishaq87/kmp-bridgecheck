@@ -524,7 +524,7 @@ Collected and checked 2026-12-24, read-only, from public sources. See [competito
 - **Affected:** None stated; Koin report used koin 3.5.6.
 - **Symptom:** "duplicate symbol '_ktypew:kotlin.Any'" or "runtime assert: runtime injected twice"
 - **Root cause:** Issue description: static debug frameworks with compiler caches are not isolated.
-- **Workaround:** One umbrella framework, or `kotlin.native.cacheKind=none` (slower builds). Whether that property still behaves the same on 2.5.0 was not checked.
+- **Workaround:** One umbrella framework, or `kotlin.native.cacheKind=none` (slower builds). The property was removed in Kotlin 2.3.20 in favour of a DSL (KGP v2.5.0 source).
 - **Deeper limitation:** Each framework carries its own copy of its dependencies, so shared types differ. KT-42250 (https://youtrack.jetbrains.com/issue/KT-42250, Open, 107 votes); KT-85401 is a 2026 duplicate.
 - **Already solved?** No KGP diagnostic found by name in v2.5.0. The runtime message links to the issue but does not say which frameworks. The Swift export docs also warn against linking both export styles to one Xcode target.
 - **Evidence:** Strong (open issue plus independent downstream reports).
@@ -538,10 +538,11 @@ Collected and checked 2026-12-24, read-only, from public sources. See [competito
 - **Corroboration:** #4904 (2023-12-11), #3846 (2023-01-23), #1442 (2019-08-21, 37 comments; title only read), all at https://github.com/sqldelight/sqldelight/issues/N.
 - **Affected:** SQLDelight 2.0.2 with Kotlin 2.0.20-Beta2; 2.0.1 with 1.9.21; 1.5.5 / 2.0.0-alpha05 with 1.8.0.
 - **Symptom:** "_sqlite3_bind_blob", referenced from: ...
+- **Which case:** the issue as opened failed in a Gradle link and is probably a dynamic framework. The static case is in its comments of 2024-09-02 (SQLDelight 2.0.2, Kotlin 2.0.20).
 - **Root cause:** Supported by a SQLDelight collaborator: the flag is not reaching the linker for the module that links. SQLDelight docs state that for a static framework `linkSqlite` has no effect and Xcode must add `-lsqlite3`.
 - **Workaround:** `-lsqlite3` in Xcode Other Linker Flags, or in the linking module.
 - **Already solved?** Documented, but no tool found that checks it.
-- **Evidence:** Strong (recurring 2019 to 2024, collaborator, docs).
+- **Evidence:** Strong (recurring 2019 to 2024, collaborator, docs). The collaborator repeated the static requirement on 2025-08-20 (https://github.com/sqldelight/sqldelight/pull/5828).
 - **Reproducibility:** High. SQLDelight native driver, `isStatic = true`, no flag.
 - **Static:** Yes. SQLDelight native driver dependency, `isStatic = true`, `OTHER_LDFLAGS` without sqlite3, no sqlite3 pod.
 - **BridgeCheck value:** High. Needs several files read together, which no single tool does.

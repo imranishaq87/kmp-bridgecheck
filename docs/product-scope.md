@@ -1,6 +1,6 @@
 # Product scope
 
-Status: Stage 0 recommendation, 2026-12-24. Nothing is implemented yet.
+Status: 2026-12-24. Nothing is implemented. The [validation gate](research/validation-gate.md) returned **NO-GO**: the added value described here was not demonstrated strongly enough to start building.
 
 Related: [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 
@@ -80,7 +80,7 @@ The toolchain version check overlaps heavily with existing tools and is not a se
 
 ## Main product risk
 
-Developers may not want a separate tool when the Kotlin plugin, Xcode, their IDE and free agent skills already help. The [validation gate](implementation-roadmap.md#3-validation-gate) tests this before any production code is written, and can end the project.
+Developers may not want a separate tool when the Kotlin plugin, Xcode, their IDE and free agent skills already help. The [validation gate](research/validation-gate.md) tested this before any production code was written. BridgeCheck beat the native information in 4 of 18 cases (6 needed), confirmed in only 1.
 
 ## Open decisions
 
