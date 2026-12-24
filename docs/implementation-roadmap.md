@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: **on hold.** The validation gate (VAL-01) returned **NO-GO** on 2026-12-24: 4 wins of 18 (6 needed), 1 of them confirmed. See [the validation gate](research/validation-gate.md). The plan below is kept for reference and does not start unless the owner overturns the result.
+Status: **closed.** The validation gate (VAL-01) returned **NO-GO** on 2026-12-24 (4 wins of 18, 6 needed), and the owner accepted it. See [the validation gate](research/validation-gate.md). The plan below is kept for reference only and will not be carried out.
 
 Related: [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md).
 
@@ -227,4 +227,4 @@ External dependencies: Apple's command-line tools, official compatibility pages,
 
 ## 11. Next task
 
-**Owner decision on the NO-GO.** VAL-01 is complete. Options are listed in [progress](progress.md#next-task). No implementation task is open.
+**None.** The NO-GO was accepted; see [progress](progress.md).

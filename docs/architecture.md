@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Stage 0 recommendation, 2026-12-24. No production code exists yet.
+Status: Stage 0 recommendation, kept as a record. It was not built: the [validation gate](research/validation-gate.md) returned **NO-GO**, accepted by the owner on 2026-12-24.
 
 Diagnostic IDs are defined in [the diagnostics catalog](diagnostics-catalog.md). Tasks are in [the roadmap](implementation-roadmap.md).
 

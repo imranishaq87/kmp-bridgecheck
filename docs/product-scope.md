@@ -1,6 +1,6 @@
 # Product scope
 
-Status: 2026-12-24. Nothing is implemented. The [validation gate](research/validation-gate.md) returned **NO-GO**: the added value described here was not demonstrated strongly enough to start building.
+Status: 2026-12-24. **Closed.** The [validation gate](research/validation-gate.md) returned **NO-GO** and the owner accepted it. Nothing was implemented; this scope is kept as a record.
 
 Related: [evidence catalog](research/evidence-catalog.md), [competitor analysis](research/competitor-analysis.md), [diagnostics catalog](diagnostics-catalog.md), [architecture](architecture.md), [roadmap](implementation-roadmap.md).
 

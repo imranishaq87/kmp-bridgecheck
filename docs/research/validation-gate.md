@@ -10,6 +10,8 @@ Under the roadmap rule, work stops here and the CLI foundation does not start, u
 
 **Update:** KMP-07 and KMP-06 were later reproduced on an Intel Mac ([section 11](#11-reproduction-experiment)). Sections 1 to 10 are kept as recorded at the time of the gate, so their statements that nothing was built, and some details about these two cases, are superseded there. **The verdict and scores are unchanged.**
 
+**Owner decision (2026-12-24): NO-GO accepted.** No implementation will follow.
+
 ## 2. Method
 
 A case is a **win** only if all three are true:

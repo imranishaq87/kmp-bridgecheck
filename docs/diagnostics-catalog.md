@@ -1,6 +1,6 @@
 # Diagnostics catalog
 
-Status: 2026-12-24. No diagnostic is implemented. The [validation gate](research/validation-gate.md) returned **NO-GO**, so the release column below shows the plan that was tested, not committed work.
+Status: 2026-12-24. No diagnostic is implemented, and none is planned: the [validation gate](research/validation-gate.md) returned **NO-GO** and the owner accepted it. The release column shows the plan that was tested.
 
 IDs such as KMP-07 refer to [the evidence catalog](research/evidence-catalog.md). IDs such as FX-02 refer to the fixtures in [the roadmap](implementation-roadmap.md#6-fixture-scenarios). Tool overlap is detailed in [the competitor analysis](research/competitor-analysis.md).
 

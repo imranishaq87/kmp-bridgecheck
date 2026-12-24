@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Validation gate (VAL-01): complete, result NO-GO.** Implementation has not started and should not start unless the owner overturns the result. No production code exists.
+**Closed at validation. The owner accepted the NO-GO on 2026-12-24.** No implementation will follow. No production code exists.
 
 ## Completed tasks
 
@@ -68,13 +68,12 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 
 ## Outstanding decisions
 
-| Decision | Who |
+None is blocking. These stay with the owner if wanted later:
+
+| Item | Note |
 |---|---|
-| Accept the NO-GO, or overturn it | Owner |
-| Confirm the strict reading of "win" | Owner |
-| Whether to offer the findings upstream; nothing has been posted | Owner |
-| Creating `main`: only `develop` exists | Owner |
-| Licence and product name, only if the project continues | Owner |
+| Offer the findings upstream | Candidates are in [section 7 of the gate](research/validation-gate.md#7-decision-and-consequences). Nothing has been posted |
+| Keep, archive or make private the public repository | Unchanged |
 
 ## Environment notes
 
@@ -84,8 +83,4 @@ Documents: [product scope](product-scope.md), [evidence catalog](research/eviden
 
 ## Next task
 
-**Owner decision.** No task is open. Options:
-
-1. **Stop, and offer the findings upstream** (the roadmap's action for a no-go). Candidates are in [section 7 of the gate](research/validation-gate.md#7-decision-and-consequences).
-2. **Test on Apple Silicon with Kotlin 2.5.0** (M1 Max), using the same fixtures with version and target changes. It could confirm KMP-07 on current versions; it cannot turn KMP-06 into a win or change the score.
-3. **Redefine the product** around the cases that showed value (build-log and built-app diagnosis), with a new gate and cases fixed in advance.
+**None.** Restarting needs a new owner decision, a redefined product scope and a new validation gate with cases fixed in advance.
